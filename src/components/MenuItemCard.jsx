@@ -10,7 +10,7 @@ export default function MenuItemCard({ item }) {
 
     return (
         <div className="menu-card" onClick={handleClick}>
-            <img src={item.image} alt={item.name} className="menu-card__image" />
+            <img src={`http://localhost:8080${item.imageUrl}`} alt={item.name} className="menu-card__image" />
             <div className="menu-card__content">
                 <h3 className="menu-card__title">{item.name}</h3>
                 <p className="menu-card__price">${item.price.toFixed(2)}</p>
