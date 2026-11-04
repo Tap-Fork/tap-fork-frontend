@@ -1,7 +1,7 @@
 // Categories from the prototype. A menu item belongs to one when its
 // `category` field matches the id or the name (case-insensitive).
 const categories = [
-    { id: "meal-deal", name: "Meal Deal" },
+    { id: "Food", name: "Food" },
     { id: "main-dishes", name: "Main dishes" },
     { id: "finger-food", name: "Finger food" },
     { id: "vegetarian", name: "Vegetarian" },
