@@ -1,0 +1,28 @@
+.footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 52px;
+    padding: 0 12px;
+    background: var(--header);
+}
+
+.footer__cart {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 150px;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.15rem;
+}
+
+.footer__cart:hover {
+    outline: 2px solid var(--accent);
+}

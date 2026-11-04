@@ -5,46 +5,53 @@ const CartContext = createContext(null);
 export function CartProvider({ children }) {
     const [cartItems, setCartItems] = useState([]);
 
-    function addToCart(item) {
-        console.log("Adding item:", item);
+    // The same dish with different ingredients becomes its own cart line,
+    // so lines are identified by cartKey instead of the item id
+    function addToCart(item, { quantity = 1, removedIngredients = [], choices = {} } = {}) {
+        const cartKey = [
+            item.id,
+            JSON.stringify(Object.entries(choices).sort()),
+            JSON.stringify([...removedIngredients].sort())
+        ].join("|");
 
         setCartItems(currentItems => {
-            console.log("Current cart:", currentItems);
-
             const existingItem = currentItems.find(
-                cartItem => cartItem.id === item.id
+                cartItem => cartItem.cartKey === cartKey
             );
 
             if (existingItem) {
                 return currentItems.map(cartItem =>
-                    cartItem.id === item.id
+                    cartItem.cartKey === cartKey
                         ? {
                             ...cartItem,
-                            quantity: cartItem.quantity + 1
+                            quantity: cartItem.quantity + quantity
                         }
                         : cartItem
                 );
             }
 
-            return [...currentItems, { ...item, quantity: 1 }];
+            return [
+                ...currentItems,
+                { ...item, cartKey, quantity, removedIngredients, choices }
+            ];
         });
     }
 
-    function removeFromCart(id) {
+    function removeFromCart(cartKey) {
         setCartItems(currentItems =>
-            currentItems.filter(item => item.id !== id)
+            currentItems.filter(item => item.cartKey !== cartKey)
         );
     }
 
-    function updateQuantity(id, quantity) {
+    function updateQuantity(cartKey, quantity) {
         if (quantity < 1) {
-            removeFromCart(id);
+            removeFromCart(cartKey);
             return;
         }
 
         setCartItems(currentItems =>
             currentItems.map(item =>
-                item.id === id
+                item.cartKey === cartKey
                     ? { ...item, quantity }
                     : item
             )

@@ -1,0 +1,146 @@
+.help-guide {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100svh - 32px);
+    padding: 0;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.help-guide::backdrop {
+    background: rgba(0, 0, 0, .65);
+}
+
+.help-guide__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+}
+
+.help-guide__title {
+    margin: 0;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+.help-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.help-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.help-step__number {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--header);
+    color: var(--header-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.help-step__body {
+    flex: 1;
+}
+
+.help-step__body h3 {
+    margin: 0 0 2px;
+    font-size: 1.1rem;
+}
+
+.help-step__body p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Small previews of what each step looks like in the app */
+.help-visual {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+}
+
+.help-visual--card {
+    padding: 6px 10px;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-size: 0.85rem;
+}
+
+.help-visual--toggles {
+    gap: 8px;
+}
+
+.help-toggle {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.help-toggle.is-on {
+    background: var(--success);
+    color: #1e4d12;
+}
+
+.help-toggle.is-off {
+    background: var(--danger);
+    color: #fff;
+}
+
+.help-visual--cart {
+    gap: 2px;
+    height: 36px;
+    border-radius: var(--radius);
+    background: var(--success);
+    color: #1e1e1e;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.help-visual--enjoy {
+    font-size: 2rem;
+}
+
+.help-guide__close {
+    align-self: center;
+    min-width: 160px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.help-guide__close:hover {
+    background: var(--accent-hover);
+}
+
+@media (max-width: 480px) {
+    .help-visual {
+        display: none;
+    }
+}

@@ -1,26 +1,78 @@
 :root {
-  --text: #08060d;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --bg: #1e1e1e;
+  --surface: #2a2a2a;
+  --surface-2: #333333;
+  --text: #f2f2f2;
+  --text-muted: #b5b5b5;
+  --accent: #e0a526;
+  --accent-hover: #f0b93e;
+  --header: #8f93bd;
+  --header-text: #1e1e1e;
+  --success: #c5ebaa;
+  --danger: #e0335a;
+  --radius: 6px;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  font: 16px/1.45 var(--sans);
+  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Leaves room for the table number tab that hangs below the header */
+.app-main {
+  flex: 1;
+  padding-top: 28px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  color: var(--text);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  font: inherit;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.status-message {
+  padding: 24px;
+  color: var(--text-muted);
 }

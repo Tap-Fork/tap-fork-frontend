@@ -1,0 +1,55 @@
+.ingredient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.05rem;
+}
+
+.ingredient-list--nested {
+    margin-top: 8px;
+    padding-left: 24px;
+}
+
+.ingredient {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ingredient--off {
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.ingredient-group__name {
+    display: block;
+    padding-left: 38px;
+    font-weight: 600;
+}
+
+.ingredient-toggle {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ingredient-toggle.is-on {
+    background: var(--success);
+    color: #1e4d12;
+}
+
+.ingredient-toggle.is-off {
+    background: var(--danger);
+    color: #fff;
+}

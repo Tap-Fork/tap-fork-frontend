@@ -3,118 +3,129 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useCart } from "../contexts/CartContext";
 import "../styles/Cart.css";
+import { placeOrder } from "../api/orderApi";
+import { TABLE_NUMBER } from "../config";
+import { trackOrder } from "../orderTracking";
+
+function describeChanges(item) {
+    const chosen = Object.values(item.choices ?? {});
+    const removed = (item.removedIngredients ?? []).map(name => `No ${name.toLowerCase()}`);
+
+    return [...chosen, ...removed].join(", ");
+}
 
 export default function Cart() {
     const {
         cartItems,
-        removeFromCart,
         updateQuantity,
         clearCart,
         totalPrice
     } = useCart();
 
     const [orderPlaced, setOrderPlaced] = useState(false);
+    const [sending, setSending] = useState(false);
+    const [sendError, setSendError] = useState(null);
 
-    function handleCheckout() {
-        // Temporary frontend-only checkout
-        // Later we'll replace this with POST /orders
+    async function handleCheckout() {
+        setSending(true);
+        setSendError(null);
 
-        setOrderPlaced(true);
-        clearCart();
+        try {
+            const createdOrder = await placeOrder(TABLE_NUMBER, cartItems, totalPrice);
+            trackOrder(createdOrder);
+            setOrderPlaced(true);
+            clearCart();
+        } catch (error) {
+            // Keep the cart so the guest can try again
+            setSendError(error.message);
+        } finally {
+            setSending(false);
+        }
     }
 
     if (orderPlaced) {
         return (
             <div className="cart-page">
-                <h1>Demo checkout complete!</h1>
-                <p>
-                    This was a frontend-only demonstration.
-                    No order has been sent to the restaurant yet.
+                <h1>Order sent!</h1>
+                <p className="cart-empty">
+                    The kitchen has received your order.
                 </p>
                 <Link to="/">Back to menu</Link>
             </div>
         );
     }
 
+    if (cartItems.length === 0) {
+        return (
+            <div className="cart-page">
+                <p className="cart-empty">Your cart is empty.</p>
+                <Link to="/">Browse the menu</Link>
+            </div>
+        );
+    }
+
     return (
         <div className="cart-page">
-            <h1>Your Order</h1>
+            <table className="order-table">
+                <thead>
+                    <tr>
+                        <th className="order-table__qty">Qt.</th>
+                        <th>Items</th>
+                        <th className="order-table__price">Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {cartItems.map(item => {
+                        const changes = describeChanges(item);
 
-            {cartItems.length === 0 ? (
-                <div>
-                    <p>Your cart is empty.</p>
-                    <Link to="/">Browse the menu</Link>
-                </div>
-            ) : (
-                <>
-                    {cartItems.map(item => (
-                        <div className="cart-item" key={item.id}>
-                            {item.imageUrl && (
-                                <img
-                                    src={`http://localhost:8080${item.imageUrl}`}
-                                    alt={item.name}
-                                    className="cart-item-image"
-                                />
-                            )}
+                        return (
+                            <tr key={item.cartKey}>
+                                <td className="order-table__qty">
+                                    <div className="qty-controls">
+                                        <button
+                                            type="button"
+                                            onClick={() => updateQuantity(item.cartKey, item.quantity - 1)}
+                                            aria-label={`One less ${item.name}`}
+                                        >
+                                            −
+                                        </button>
+                                        <span>{item.quantity}</span>
+                                        <button
+                                            type="button"
+                                            onClick={() => updateQuantity(item.cartKey, item.quantity + 1)}
+                                            aria-label={`One more ${item.name}`}
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+                                </td>
+                                <td>
+                                    {item.name}
+                                    {changes && <span className="order-table__changes">{changes}</span>}
+                                </td>
+                                <td className="order-table__price">
+                                    {(Number(item.price) * item.quantity).toFixed(2)}
+                                </td>
+                            </tr>
+                        );
+                    })}
+                    <tr className="order-table__filler" aria-hidden="true">
+                        <td /><td /><td />
+                    </tr>
+                </tbody>
+            </table>
 
-                            <div>
-                                <h3>{item.name}</h3>
-                                <p>
-                                    €{Number(item.price).toFixed(2)}
-                                </p>
-
-                                <div className="quantity-controls">
-                                    <button
-                                        onClick={() =>
-                                            updateQuantity(
-                                                item.id,
-                                                item.quantity - 1
-                                            )
-                                        }
-                                    >
-                                        -
-                                    </button>
-
-                                    <span>{item.quantity}</span>
-
-                                    <button
-                                        onClick={() =>
-                                            updateQuantity(
-                                                item.id,
-                                                item.quantity + 1
-                                            )
-                                        }
-                                    >
-                                        +
-                                    </button>
-                                </div>
-
-                                <button
-                                    onClick={() =>
-                                        removeFromCart(item.id)
-                                    }
-                                >
-                                    Remove
-                                </button>
-                            </div>
-
-                            <strong>
-                                €{(
-                                    Number(item.price) * item.quantity
-                                ).toFixed(2)}
-                            </strong>
-                        </div>
-                    ))}
-
-                    <div className="cart-summary">
-                        <h2>Total: €{totalPrice.toFixed(2)}</h2>
-
-                        <button onClick={handleCheckout}>
-                            Demo checkout
-                        </button>
-                    </div>
-                </>
-            )}
+            <div className="cart-actions">
+                {sendError && <p className="cart-error">{sendError}. Please try again.</p>}
+                <button
+                    type="button"
+                    className="order-button"
+                    onClick={handleCheckout}
+                    disabled={sending}
+                >
+                    {sending ? "Sending..." : "Order"}
+                </button>
+            </div>
         </div>
     );
 }
