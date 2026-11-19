@@ -3,17 +3,15 @@ const ORDERS_API_URL = import.meta.env.VITE_ORDERS_API_URL ?? "http://localhost:
 
 export async function placeOrder(tableNumber, cartItems, total) {
     const order = {
-        tableNumber,
-        total,
+        tableId: tableNumber,          // was: tableNumber,
         items: cartItems.map(item => ({
             itemId: item.id,
-            name: item.name,
-            price: Number(item.price),
             quantity: item.quantity,
             choices: item.choices ?? {},
             removedIngredients: item.removedIngredients ?? []
         }))
     };
+    // rest unchanged
 
     const response = await fetch(`${ORDERS_API_URL}/api/V1/orders`, {
         method: "POST",

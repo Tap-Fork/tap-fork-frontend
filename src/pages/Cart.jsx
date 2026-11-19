@@ -31,8 +31,8 @@ export default function Cart() {
         setSendError(null);
 
         try {
-            const createdOrder = await placeOrder(TABLE_NUMBER, cartItems, totalPrice);
-            trackOrder(createdOrder);
+            const orderId = await placeOrder(TABLE_NUMBER, cartItems, totalPrice);
+            trackOrder({ id: orderId, items: cartItems });
             setOrderPlaced(true);
             clearCart();
         } catch (error) {
