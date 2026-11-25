@@ -38,11 +38,11 @@ export default function OrderReadyNotifier() {
         async function checkOrders() {
             for (const tracked of getTrackedOrders()) {
                 try {
-                    const order = await fetchOrder(tracked.id);
+                    const order = await fetchOrder(tracked.id); // ts should return orderNumber not id
 
-                    if (!order || order.status === "served") {
+                    if (!order || order.status === "Delivered") {
                         stopTracking(tracked.id);
-                    } else if (order.status === "ready" && !tracked.notified) {
+                    } else if (order.status === "Ready" && !tracked.notified) {
                         markNotified(tracked.id);
 
                         if (active) {

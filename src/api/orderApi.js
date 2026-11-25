@@ -27,8 +27,8 @@ export async function placeOrder(tableNumber, cartItems, total) {
 }
 
 // Returns null when the order no longer exists (e.g. the mock server restarted)
-export async function fetchOrder(id) {
-    const response = await fetch(`${ORDERS_API_URL}/api/V1/orders/${id}`);
+export async function fetchOrder(orderNumber) {
+    const response = await fetch(`${ORDERS_API_URL}/api/V1/orders/${orderNumber}`);
 
     if (response.status === 404) {
         return null;
@@ -38,5 +38,5 @@ export async function fetchOrder(id) {
         throw new Error("Failed to fetch order");
     }
 
-    return response.json();
+    return (await response.json()).body;
 }
