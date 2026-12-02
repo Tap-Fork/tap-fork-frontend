@@ -33,6 +33,17 @@
     border-radius: var(--radius);
 }
 
+/* Shown instead of a photo when the dish has none */
+.detail-image--placeholder {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    background: var(--surface-2);
+    color: var(--accent);
+    font-size: 5rem;
+    font-weight: 600;
+}
+
 .detail-info {
     display: flex;
     flex-direction: column;

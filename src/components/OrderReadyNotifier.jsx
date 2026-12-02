@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { fetchOrder } from "../api/orderApi";
 import { getTrackedOrders, markNotified, stopTracking } from "../orderTracking";
-import { TABLE_NUMBER } from "../config";
+import { getTableNumber } from "../config";
 import "../styles/OrderReadyNotifier.css";
 
 // How often to ask the kitchen whether an order is ready
@@ -36,7 +36,10 @@ export default function OrderReadyNotifier() {
         let active = true;
 
         async function checkOrders() {
-            for (const tracked of getTrackedOrders()) {
+            // Only this tab's table: other tabs in the same browser can be other tables
+            const myOrders = getTrackedOrders().filter(order => order.tableNumber === getTableNumber());
+
+            for (const tracked of myOrders) {
                 try {
                     const order = await fetchOrder(tracked.id); // ts should return orderNumber not id
 
@@ -103,7 +106,7 @@ export default function OrderReadyNotifier() {
                         ))}
                     </ul>
                     <p className="order-ready__note">
-                        It's on its way to table {TABLE_NUMBER}. Enjoy your food!
+                        It's on its way to table {current.tableNumber}. Enjoy your food!
                     </p>
                     <button type="button" className="order-ready__ok" onClick={dismiss}>
                         OK

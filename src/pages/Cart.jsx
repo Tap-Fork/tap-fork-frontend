@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useCart } from "../contexts/CartContext";
 import "../styles/Cart.css";
 import { placeOrder } from "../api/orderApi";
-import { TABLE_NUMBER } from "../config";
+import { getTableNumber } from "../config";
 import { trackOrder } from "../orderTracking";
 
 function describeChanges(item) {
@@ -18,8 +18,7 @@ export default function Cart() {
     const {
         cartItems,
         updateQuantity,
-        clearCart,
-        totalPrice
+        clearCart
     } = useCart();
 
     const [orderPlaced, setOrderPlaced] = useState(false);
@@ -31,8 +30,9 @@ export default function Cart() {
         setSendError(null);
 
         try {
-            const orderId = await placeOrder(TABLE_NUMBER, cartItems, totalPrice);
-            trackOrder({ id: orderId, items: cartItems });
+            const tableNumber = getTableNumber();
+            const orderNumber = await placeOrder(tableNumber, cartItems);
+            trackOrder({ id: orderNumber, tableNumber, items: cartItems });
             setOrderPlaced(true);
             clearCart();
         } catch (error) {

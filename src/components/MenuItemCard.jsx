@@ -4,6 +4,7 @@ import { getImageUrl } from "../api/menuApi";
 
 export default function MenuItemCard({ item, categoryId }) {
     const navigate = useNavigate();
+    const imageUrl = getImageUrl(item);
 
     const handleClick = () => {
         // Remember the category so the back button can return to it
@@ -13,7 +14,13 @@ export default function MenuItemCard({ item, categoryId }) {
     return (
         <div className="menu-card" onClick={handleClick}>
             <div className="menu-card__body">
-                <img src={getImageUrl(item)} alt={item.name} className="menu-card__image" />
+                {imageUrl ? (
+                    <img src={imageUrl} alt={item.name} className="menu-card__image" />
+                ) : (
+                    <div className="menu-card__image menu-card__placeholder" aria-hidden="true">
+                        {item.name.charAt(0)}
+                    </div>
+                )}
                 <p className="menu-card__desc">{item.description}</p>
             </div>
             <div className="menu-card__footer">

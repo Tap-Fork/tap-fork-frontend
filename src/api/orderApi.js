@@ -1,9 +1,13 @@
 // Orders go to the backend by default. Set VITE_ORDERS_API_URL=http://localhost:8081 in .env.local to use the mock server from restaurant-employee-front instead.
 const ORDERS_API_URL = import.meta.env.VITE_ORDERS_API_URL ?? "http://localhost:8080";
 
-export async function placeOrder(tableNumber, cartItems, total) {
+// Stop looking after this many order numbers, in case something goes wrong
+const MAX_ORDERS_PER_DAY = 500;
+
+// Returns the order number, which is what GET /orders/{orderNumber} needs
+export async function placeOrder(tableNumber, cartItems) {
     const order = {
-        tableId: tableNumber,          // was: tableNumber,
+        tableId: tableNumber,
         items: cartItems.map(item => ({
             itemId: item.id,
             quantity: item.quantity,
@@ -11,7 +15,6 @@ export async function placeOrder(tableNumber, cartItems, total) {
             removedIngredients: item.removedIngredients ?? []
         }))
     };
-    // rest unchanged
 
     const response = await fetch(`${ORDERS_API_URL}/api/V1/orders`, {
         method: "POST",
@@ -23,7 +26,30 @@ export async function placeOrder(tableNumber, cartItems, total) {
         throw new Error("The order could not be sent");
     }
 
-    return response.json();
+    const returnedId = await response.json();
+
+    // The backend answers with its database id, not the order number. Order numbers
+    // count up from 1 each day, so the newest one for this table is the order we just sent.
+    return (await findLatestOrderNumber(tableNumber)) ?? returnedId;
+}
+
+async function findLatestOrderNumber(tableNumber) {
+    let latest = null;
+
+    for (let orderNumber = 1; orderNumber <= MAX_ORDERS_PER_DAY; orderNumber++) {
+        const order = await fetchOrder(orderNumber);
+
+        if (!order) {
+            break;
+        }
+
+        // Use the number we asked for: the backend's OrderNumberFix branch stops sending it
+        if (Number(order.tableId) === Number(tableNumber)) {
+            latest = orderNumber;
+        }
+    }
+
+    return latest;
 }
 
 // Returns null when the order no longer exists (e.g. the mock server restarted)

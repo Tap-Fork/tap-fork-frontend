@@ -23,6 +23,8 @@ export function trackOrder(order) {
         ...getTrackedOrders(),
         {
             id: order.id,
+            // Several tables can share one browser (tabs in a demo), so remember whose order it is
+            tableNumber: order.tableNumber,
             items: order.items.map(item => ({ name: item.name, quantity: item.quantity })),
             notified: false
         }

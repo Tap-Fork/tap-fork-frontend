@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/Header.css";
-import { TABLE_NUMBER } from "../config";
+import { getTableNumber } from "../config";
 import HelpGuide from "./HelpGuide";
 
 // Where the back button leads from each page (null = nowhere, we're home)
@@ -25,6 +25,8 @@ export default function Header() {
     const navigate = useNavigate();
     const { pathname, state } = useLocation();
     const parent = getParent(pathname, state);
+    // Read on every render: the header re-renders on each page change, after /table/:n has set it
+    const tableNumber = getTableNumber();
     const [helpOpen, setHelpOpen] = useState(false);
 
     return (
@@ -43,8 +45,8 @@ export default function Header() {
                 </svg>
             </button>
 
-            <div className="header__table" aria-label={`Table ${TABLE_NUMBER}`}>
-                {TABLE_NUMBER}
+            <div className="header__table" aria-label={tableNumber ? `Table ${tableNumber}` : "No table yet"}>
+                {tableNumber ?? "?"}
             </div>
 
 

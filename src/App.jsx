@@ -3,9 +3,11 @@ import CategoryList from "./pages/CategoryList";
 import MenuList from "./pages/MenuList";
 import MenuDetail from "./pages/MenuDetail";
 import Cart from "./pages/Cart";
+import SelectTable from "./pages/SelectTable";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import OrderReadyNotifier from "./components/OrderReadyNotifier";
+import RequireTable from "./components/RequireTable";
 
 export default function App() {
   return (
@@ -13,10 +15,12 @@ export default function App() {
         <Header />
         <main className="app-main">
           <Routes>
-            <Route path="/" element={<CategoryList />} />
-            <Route path="/category/:categoryId" element={<MenuList />} />
-            <Route path="/menu/:id" element={<MenuDetail />} />
-            <Route path="/cart" element={<Cart />} />
+            {/* A table's link (later its QR code) points here, e.g. /table/13 */}
+            <Route path="/table/:tableNumber" element={<SelectTable />} />
+            <Route path="/" element={<RequireTable><CategoryList /></RequireTable>} />
+            <Route path="/category/:categoryId" element={<RequireTable><MenuList /></RequireTable>} />
+            <Route path="/menu/:id" element={<RequireTable><MenuDetail /></RequireTable>} />
+            <Route path="/cart" element={<RequireTable><Cart /></RequireTable>} />
             {/* We should probably add 404 routing here */}
           </Routes>
         </main>

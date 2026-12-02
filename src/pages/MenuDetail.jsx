@@ -107,12 +107,16 @@ export default function MenuDetail() {
     return (
         <div className="detail-page">
             <div className="detail-layout">
-                {item.imageUrl && (
+                {getImageUrl(item) ? (
                     <img
                         src={getImageUrl(item)}
                         alt={item.name}
                         className="detail-image"
                     />
+                ) : (
+                    <div className="detail-image detail-image--placeholder" aria-hidden="true">
+                        {item.name.charAt(0)}
+                    </div>
                 )}
 
                 <div className="detail-info">

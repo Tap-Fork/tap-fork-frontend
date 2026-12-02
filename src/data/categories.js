@@ -1,11 +1,12 @@
-// Categories from the prototype. A menu item belongs to one when its
-// `category` field matches the id or the name (case-insensitive).
+// Categories shown on the customer's home page. A menu item belongs to one when its
+// `category` (backend: Food or Drink) or `subCategory` (backend: Burger, Pizza, Soda, ...)
+// is in that category's `matches` list, ignoring case. The fake data uses the ids.
 const categories = [
-    { id: "Food", name: "Food" },
-    { id: "main-dishes", name: "Main dishes" },
-    { id: "finger-food", name: "Finger food" },
-    { id: "vegetarian", name: "Vegetarian" },
-    { id: "drinks", name: "Drinks" }
+    { id: "Food", name: "Food", matches: ["food"] },
+    { id: "main-dishes", name: "Main dishes", matches: ["main-dishes", "main dishes", "burger", "pizza"] },
+    { id: "finger-food", name: "Finger food", matches: ["finger-food", "finger food"] },
+    { id: "vegetarian", name: "Vegetarian", matches: ["vegetarian"] },
+    { id: "drinks", name: "Drinks", matches: ["drinks", "drink", "soft-drinks", "soda"] }
 ];
 
 export function getCategory(id) {
@@ -13,16 +14,12 @@ export function getCategory(id) {
 }
 
 export function isInCategory(item, category) {
-    const value = typeof item.category === "object"
-        ? item.category?.name
-        : item.category;
+    const values = [item.category, item.subCategory]
+        .map(value => (typeof value === "object" ? value?.name : value))
+        .filter(Boolean)
+        .map(value => String(value).toLowerCase());
 
-    if (!value) {
-        return false;
-    }
-
-    const normalized = String(value).toLowerCase();
-    return normalized === category.id || normalized === category.name.toLowerCase();
+    return values.some(value => category.matches.includes(value));
 }
 
 export default categories;
