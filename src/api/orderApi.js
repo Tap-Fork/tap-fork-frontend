@@ -33,10 +33,10 @@ export async function fetchOrder(orderNumber) {
     if (response.status === 404) {
         return null;
     }
-
     if (!response.ok) {
         throw new Error("Failed to fetch order");
     }
 
-    return (await response.json()).body;
+    const data = await response.json();
+    return data.body;
 }
