@@ -4,6 +4,7 @@ import MenuList from "./pages/MenuList";
 import MenuDetail from "./pages/MenuDetail";
 import Cart from "./pages/Cart";
 import SelectTable from "./pages/SelectTable";
+import CurrentOrder from "./pages/CurrentOrder";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import OrderReadyNotifier from "./components/OrderReadyNotifier";
@@ -20,7 +21,8 @@ export default function App() {
             <Route path="/" element={<RequireTable><CategoryList /></RequireTable>} />
             <Route path="/category/:categoryId" element={<RequireTable><MenuList /></RequireTable>} />
             <Route path="/menu/:id" element={<RequireTable><MenuDetail /></RequireTable>} />
-            <Route path="/cart" element={<RequireTable><Cart /></RequireTable>} />
+            <Route path="/cart" element={<RequireTable><Cart /></RequireTable>} />>
+            <Route path="/order/:orderNumber" element={<CurrentOrder />} />
             {/* We should probably add 404 routing here */}
           </Routes>
         </main>
