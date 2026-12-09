@@ -1,14 +1,17 @@
+
 import { createContext, useState } from "react";
 
 const CartContext = createContext(null);
+
 export default CartContext;
 
 export function CartProvider({ children }) {
     const [cartItems, setCartItems] = useState([]);
 
-    // The same dish with different ingredients becomes its own cart line,
-    // so lines are identified by cartKey instead of the item id
-    function addToCart(item, { quantity = 1, removedIngredients = [], choices = {} } = {}) {
+    function addToCart(
+        item,
+        { quantity = 1, removedIngredients = [], choices = {} } = {}
+    ) {
         const cartKey = [
             item.id,
             JSON.stringify(Object.entries(choices).sort()),
@@ -64,8 +67,7 @@ export function CartProvider({ children }) {
     }
 
     const totalPrice = cartItems.reduce(
-        (total, item) =>
-            total + Number(item.price) * item.quantity,
+        (total, item) => total + Number(item.price) * item.quantity,
         0
     );
 
@@ -75,26 +77,18 @@ export function CartProvider({ children }) {
     );
 
     return (
-        <CartContext.Provider value={{
-            cartItems,
-            addToCart,
-            removeFromCart,
-            updateQuantity,
-            clearCart,
-            totalPrice,
-            totalItems
-        }}>
+        <CartContext.Provider
+            value={{
+                cartItems,
+                addToCart,
+                removeFromCart,
+                updateQuantity,
+                clearCart,
+                totalPrice,
+                totalItems
+            }}
+        >
             {children}
         </CartContext.Provider>
     );
-}
-
-export function useCart() {
-    const context = useContext(CartContext);
-
-    if (!context) {
-        throw new Error("useCart must be used inside CartProvider");
-    }
-
-    return context;
 }
