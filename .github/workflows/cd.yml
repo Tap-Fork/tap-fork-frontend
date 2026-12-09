@@ -2,7 +2,7 @@ name: Frontend CD Restaurant
 
 on:
   workflow_run:
-    workflows: ["Frontend CI"]
+    workflows: ["Frontend CI Restaurant"]
     types: [completed]
     branches: [main, development]
   workflow_dispatch:
