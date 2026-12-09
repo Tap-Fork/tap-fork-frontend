@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getTableNumber, setTableNumber } from "../config";
-import { useCart } from "../contexts/CartContext";
+import { useCart } from "../contexts/useCart";
 
 // Opened from a table's link (/table/13): remembers the table, then shows the menu
 export default function SelectTable() {

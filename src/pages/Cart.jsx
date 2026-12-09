@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { useCart } from "../contexts/CartContext";
+import { useCart } from "../contexts/useCart";
 import "../styles/Cart.css";
 import { placeOrder } from "../api/orderApi";
 import { getTableNumber } from "../config";

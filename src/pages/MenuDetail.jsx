@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import "../styles/MenuDetail.css";
-import { useCart } from "../contexts/CartContext";
+import { useCart } from "../contexts/useCart";
 import { fetchItem as fetchMenuItem, getImageUrl } from "../api/menuApi";
 import IngredientList from "../components/IngredientList";
 

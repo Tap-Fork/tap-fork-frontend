@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { useCart } from "../contexts/CartContext";
+import { useCart } from "../contexts/useCart";
 import "../styles/Footer.css";
 
 export default function Footer() {
