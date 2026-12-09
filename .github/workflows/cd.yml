@@ -9,8 +9,6 @@ on:
       - completed
     branches:
       - main
-      - development
-
   workflow_dispatch:
 
 jobs:
