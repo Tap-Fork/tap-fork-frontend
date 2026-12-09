@@ -1,6 +1,6 @@
 import FakeMenuItems from "../FakeMenuData/FakeMenuItems.js";
 
-const API_URL = "http://localhost:8080";
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 // Set VITE_USE_FAKE_DATA=true in .env.local to work without the backend
 const USE_FAKE_DATA = import.meta.env.VITE_USE_FAKE_DATA === "true";
